@@ -22,9 +22,7 @@ local function setupLighting()
     local lighting = game:GetService("Lighting")
     lighting.Ambient = Color3.fromRGB(110, 110, 150)
     lighting.Brightness = 1.25
-    lighting.SunColor = Color3.fromRGB(255, 240, 215)
     lighting.FogColor = Color3.fromRGB(175, 200, 255)
-    lighting.FogDensity = 0.0015
 end
 
 local function enhanceMap()
@@ -68,22 +66,26 @@ local function enhancePlaza()
 
     -- Pilar dekoratif mengelilingi plaza
     for i = 1, 12 do
-        local angle = (i - 1) / 12 * math.pi * 2
-        local pillar = Instance.new("Part")
-        pillar.Name = "PlazaPillar" .. i
-        pillar.Size = Vector3.new(1.5, 6, 1.5)
-        pillar.Position = Vector3.new(
-            100 + math.cos(angle) * 29,
-            9,
-            math.sin(angle) * 29
-        )
-        pillar.Anchored = true
-        pillar.Color = Color3.fromRGB(180, 150, 255)
-        pillar.Material = Enum.Material.Neon
-        pillar.Parent = plaza
+        if not plaza:FindFirstChild("PlazaPillar" .. i) then
+            local angle = (i - 1) / 12 * math.pi * 2
+            local pillar = Instance.new("Part")
+            pillar.Name = "PlazaPillar" .. i
+            pillar.Size = Vector3.new(1.5, 6, 1.5)
+            pillar.Position = Vector3.new(
+                100 + math.cos(angle) * 29,
+                9,
+                math.sin(angle) * 29
+            )
+            pillar.Anchored = true
+            pillar.Color = Color3.fromRGB(180, 150, 255)
+            pillar.Material = Enum.Material.Neon
+            pillar.Parent = plaza
+        end
     end
 
     -- Papan nama plaza
+    if not base or plaza:FindFirstChild("PlazaSign") then return end
+
     local gui = Instance.new("BillboardGui")
     gui.Name = "PlazaSign"
     gui.Adornee = base

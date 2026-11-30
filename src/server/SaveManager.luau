@@ -2,8 +2,15 @@
 local DataStoreService = game:GetService("DataStoreService")
 
 local SaveManager = {}
-local store = DataStoreService:GetDataStore("PawsSave_v1")
 local cache = {}
+
+-- GetDataStore gagal di place lokal yang belum di-publish; pakai fallback memory.
+local ok, store = pcall(function()
+    return DataStoreService:GetDataStore("PawsSave_v1")
+end)
+if not ok then
+    store = nil
+end
 
 local function defaults()
     return {
@@ -17,9 +24,12 @@ end
 
 function SaveManager.load(player)
     local key = "p_" .. player.UserId
-    local ok, data = pcall(function()
-        return store:GetAsync(key)
-    end)
+    local ok, data = false, nil
+    if store then
+        ok, data = pcall(function()
+            return store:GetAsync(key)
+        end)
+    end
 
     if ok and type(data) == "table" then
         data.claimed = data.claimed or {}
@@ -43,6 +53,8 @@ end
 function SaveManager.save(player)
     local data = cache[player]
     if not data then return end
+
+    if not store then return end
 
     pcall(function()
         store:SetAsync("p_" .. player.UserId, data)

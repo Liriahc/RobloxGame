@@ -7,7 +7,7 @@
       <Properties>
         <string name="Name">PlazaBase</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>70</R><G>60</G><B>100</B></Color3>
+        <Color3 name="Color"><R>0.274510</R><G>0.235294</G><B>0.392157</B></Color3>
         <Vector3 name="Size"><X>70</X><Y>1</Y><Z>70</Z></Vector3>
         <Vector3 name="Position"><X>100</X><Y>5</Y><Z>0</Z></Vector3>
       </Properties>
@@ -16,7 +16,7 @@
       <Properties>
         <string name="Name">Podium1</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>120</X><Y>6</Y><Z>0</Z></Vector3>
       </Properties>
@@ -25,7 +25,7 @@
       <Properties>
         <string name="Name">Podium2</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>117.321</X><Y>6</Y><Z>10</Z></Vector3>
       </Properties>
@@ -34,7 +34,7 @@
       <Properties>
         <string name="Name">Podium3</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>110</X><Y>6</Y><Z>17.321</Z></Vector3>
       </Properties>
@@ -43,7 +43,7 @@
       <Properties>
         <string name="Name">Podium4</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>100</X><Y>6</Y><Z>20</Z></Vector3>
       </Properties>
@@ -52,7 +52,7 @@
       <Properties>
         <string name="Name">Podium5</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>90</X><Y>6</Y><Z>17.321</Z></Vector3>
       </Properties>
@@ -61,7 +61,7 @@
       <Properties>
         <string name="Name">Podium6</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>82.679</X><Y>6</Y><Z>10</Z></Vector3>
       </Properties>
@@ -70,7 +70,7 @@
       <Properties>
         <string name="Name">Podium7</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>80</X><Y>6</Y><Z>0</Z></Vector3>
       </Properties>
@@ -79,7 +79,7 @@
       <Properties>
         <string name="Name">Podium8</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>82.679</X><Y>6</Y><Z>-10</Z></Vector3>
       </Properties>
@@ -88,7 +88,7 @@
       <Properties>
         <string name="Name">Podium9</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>90</X><Y>6</Y><Z>-17.321</Z></Vector3>
       </Properties>
@@ -97,7 +97,7 @@
       <Properties>
         <string name="Name">Podium10</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>100</X><Y>6</Y><Z>-20</Z></Vector3>
       </Properties>
@@ -106,7 +106,7 @@
       <Properties>
         <string name="Name">Podium11</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>110</X><Y>6</Y><Z>-17.321</Z></Vector3>
       </Properties>
@@ -115,7 +115,7 @@
       <Properties>
         <string name="Name">Podium12</string>
         <bool name="Anchored">true</bool>
-        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Color3 name="Color"><R>0.784314</R><G>0.784314</G><B>0.862745</B></Color3>
         <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
         <Vector3 name="Position"><X>117.321</X><Y>6</Y><Z>-10</Z></Vector3>
       </Properties>

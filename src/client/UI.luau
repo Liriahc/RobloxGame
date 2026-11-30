@@ -24,7 +24,8 @@ local function makeLabel(parent, size, position, textSize, color, align)
     label.TextColor3 = color
     label.TextXAlignment = align
     label.Parent = parent
-    label:AddChild(padding())
+    local pad = padding()
+    pad.Parent = label
     return label
 end
 
@@ -124,7 +125,8 @@ function UI.start()
     list.VerticalAlignment = Enum.VerticalAlignment.Center
     list.Padding = UDim.new(0, 8)
     list.Parent = panel
-    panel:AddChild(padding())
+    local panelPad = padding()
+    panelPad.Parent = panel
 
     local petEvent = ReplicatedStorage:WaitForChild("PetEvent")
 
