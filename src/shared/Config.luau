@@ -34,6 +34,14 @@ local Config = {
         { Name = "Phoenix",  Tier = "Mythic",    Cost = 10,  Currency = "tokens", Color = Color3.fromRGB(255, 205, 70) },
     },
 
+    -- Barang yang dijual NPC (dibeli pakai Koin / Token)
+    ShopItems = {
+        { Key = "food",   Name = "Makanan",        Cost = 5,  Currency = "coins",  Desc = "+Kenyang & Growth" },
+        { Key = "soap",   Name = "Sabun",          Cost = 3,  Currency = "coins",  Desc = "+Bersih & Growth" },
+        { Key = "ball",   Name = "Bola",           Cost = 4,  Currency = "coins",  Desc = "+Senang & Growth" },
+        { Key = "star",   Name = "Bintang Evolusi", Cost = 10, Currency = "tokens", Desc = "Evolusi ke hewan berikutnya" },
+    },
+
     -- Quest harian: rawat hewan sampai dapat koin
     Quests = {
         { CoinGoal = 20,  TokenReward = 2, Label = "Kumpulkan 20 koin hari ini" },

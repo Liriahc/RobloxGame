@@ -111,26 +111,13 @@ function UI.start()
         stats[name] = l
     end
 
-    -- Tombol aksi
-    local ranchEvent = ReplicatedStorage:WaitForChild("RanchEvent")
+    -- Tombol pindah lokasi (aksi hewan sekarang lewat NPC penjual)
     local plazaEvent = ReplicatedStorage:WaitForChild("PlazaEvent")
 
-    button(gui, "Makan\n5 koin", UDim2.new(0, 20, 1, -150), Color3.fromRGB(200, 150, 80), function()
-        ranchEvent:FireServer("feed")
-    end)
-    button(gui, "Bersih", UDim2.new(0, 160, 1, -150), Color3.fromRGB(80, 170, 220), function()
-        ranchEvent:FireServer("clean")
-    end)
-    button(gui, "Main", UDim2.new(0, 300, 1, -150), Color3.fromRGB(220, 100, 160), function()
-        ranchEvent:FireServer("play")
-    end)
-    button(gui, "Evolusi", UDim2.new(0, 20, 1, -86), Color3.fromRGB(150, 100, 255), function()
-        ranchEvent:FireServer("evolve")
-    end)
-    button(gui, "Ke Plaza", UDim2.new(0, 160, 1, -86), Color3.fromRGB(150, 100, 255), function()
+    button(gui, "Ke Plaza", UDim2.new(0, 20, 1, -86), Color3.fromRGB(150, 100, 255), function()
         plazaEvent:FireServer("plaza")
     end)
-    button(gui, "Ke Ranch", UDim2.new(0, 300, 1, -86), Color3.fromRGB(90, 170, 255), function()
+    button(gui, "Ke Ranch", UDim2.new(0, 160, 1, -86), Color3.fromRGB(90, 170, 255), function()
         plazaEvent:FireServer("ranch")
     end)
 
