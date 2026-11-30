@@ -1,3 +1,3 @@
 -- Server entry point (runs in ServerScriptService)
-local GameManager = require(script.Parent.GameManager)
+local GameManager = require(script.GameManager)
 GameManager.start()
