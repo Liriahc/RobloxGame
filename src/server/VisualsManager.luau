@@ -77,7 +77,7 @@ local function enhancePlaza()
 
     local base = plaza:FindFirstChild("PlazaBase")
     if base then
-        base.Color = Color3.fromRGB(75, 55, 120)
+        base.Color = Color3.fromRGB(250, 250, 248)
         base.Material = Enum.Material.SmoothPlastic
     end
 
