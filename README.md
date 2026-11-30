@@ -1,38 +1,50 @@
 # Petualangan Paws 🐾
 
-Game obby pendek bertema hewan lucu untuk Roblox. Dibangun dengan Rojo + Luau.
+Game obby pendek bertema hewan lucu untuk Roblox, dengan progresi dan fitur pamer.
 
 ## Cara main
-- Lompat antar 12 pulau apung menuju garis **Finish**.
-- Kumpulkan koin kuning di setiap pulau (koin muncul lagi setelah beberapa detik).
-- **Checkpoint** di pulau 4 dan 8 — kalau jatuh, kamu kembali ke checkpoint terakhir.
-- Sampai di finish dalam 45 detik → dapat bonus koin sesuai sisa waktu.
-- Pakai koin untuk membuka hewan: Kucing (gratis) → Anjing (50) → Rubah (150) → Naga (300).
-- Leaderboard: **Koin** dan **Terbaik** (bonus terbesar sekali finish).
+- Lompat antar 12 pulau apung menuju garis **Finish** (45 detik).
+- Kumpulkan koin kuning (muncul lagi setelah beberapa detik).
+- **Checkpoint** di pulau 4 & 8 — kalau jatuh, kembali ke checkpoint terakhir.
+- Finish dalam waktu tersisa → bonus koin.
+- Koin dipakai untuk membuka pet: Kucing → Anjing → Rubah → Naga.
+- **Token** dari daily quest dipakai untuk pet event **Phoenix (Mythic)**.
+
+## Sprint 2 — Plaza & progresi
+- Tombol **Ke Plaza** / **Ke Obby** di HUD.
+- **Showcase Plaza**: 12 podium, tiap player dapat podium dengan profile card (nama, tier pet, streak) dan bola pet berwarna sesuai tier.
+- **Daily quest**: kumpulkan 20 / 50 / 100 koin per hari → 2 / 3 / 5 Token event. Reset tiap hari UTC.
+- **Streak login**: naik tiap hari berturut-turut; judul podium berubah (Pemula → Rajin → Setia).
+- Progres disimpan ke DataStore kalau tersedia; di Studio pakai fallback memory.
+
+## Fly khusus Studio
+Di Play, tekan **F** untuk fly. WASD gerak, Q/E turun/naik, I/J/K/L putar kamera. Nonaktif di game published.
 
 ## Struktur
 
 ```
 RobloxGame/
-├── default.project.json        # Mapping Rojo -> Roblox Studio
-├── assets/                     # Aset tambahan (.rbxmx, gambar, audio)
+├── default.project.json        # Mapping Rojo -> Studio
+├── assets/
+│   ├── GameMap.rbxmx           # Peta obby statis (kelihatan di editor)
+│   └── ShowcasePlaza.rbxmx     # Plaza + 12 podium
 └── src/
     ├── server/
-    │   ├── init.server.luau    # Entry point server
-    │   └── GameManager.luau    # Peta, koin, checkpoint, finish, leaderstats, hewan
+    │   ├── init.server.luau
+    │   ├── GameManager.luau    # Obby, koin, pet, leaderstats
+    │   ├── FeaturesManager.luau# Plaza, podium, quest, streak, teleport
+    │   └── SaveManager.luau    # DataStore + fallback
     ├── client/
-    │   ├── init.client.luau    # Entry point client
-    │   └── UI.luau             # HUD koin/waktu + tombol hewan
+    │   ├── init.client.luau
+    │   ├── UI.luau             # HUD koin/waktu/token/streak/quest
+    │   └── FlyTest.luau
     └── shared/
-        └── Config.luau         # Semua angka & warna Permainan
+        └── Config.luau         # Angka, warna, tier, quest
 ```
 
-## Cara jalankan
-1. Jalankan `rojo serve` di folder ini (server sudah aktif di `localhost:34872`).
-2. Di Roblox Studio, buka place dan klik **Rojo → Connect**.
-3. Klik **Play** untuk tes. Peta dibuat otomatis oleh server saat game jalan.
+## Jalankan
+1. `rojo serve` di folder ini (aktif di `localhost:34872`).
+2. Di Studio, buka `RobloxGame.rbxl`, klik **Rojo → Connect**.
+3.Play untuk tes.
 
-## Catatan
-- File `.server.luau` hanya jalan di server, `.client.luau` hanya di client, `.luau` biasa adalah ModuleScript.
-- Place `.rbxl` sengaja tidak di-commit; yang disimpan di Git adalah source code + konfigurasi Rojo.
-- Supaya ramah anak: tidak ada pembelian nyata / gacha; hewan di-unlock murni dengan koin dari main.
+Place `.rbxl` sengaja tidak di-commit; yang di Git adalah source + konfigurasi Rojo.

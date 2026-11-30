@@ -1,0 +1,124 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Folder" referent="RBX0">
+    <Properties><string name="Name">ShowcasePlaza</string></Properties>
+    <Item class="Part" referent="RBX1">
+      <Properties>
+        <string name="Name">PlazaBase</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>70</R><G>60</G><B>100</B></Color3>
+        <Vector3 name="Size"><X>70</X><Y>1</Y><Z>70</Z></Vector3>
+        <Vector3 name="Position"><X>100</X><Y>5</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX2">
+      <Properties>
+        <string name="Name">Podium1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>120</X><Y>6</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX3">
+      <Properties>
+        <string name="Name">Podium2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>117.321</X><Y>6</Y><Z>10</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX4">
+      <Properties>
+        <string name="Name">Podium3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>110</X><Y>6</Y><Z>17.321</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX5">
+      <Properties>
+        <string name="Name">Podium4</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>100</X><Y>6</Y><Z>20</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX6">
+      <Properties>
+        <string name="Name">Podium5</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>90</X><Y>6</Y><Z>17.321</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX7">
+      <Properties>
+        <string name="Name">Podium6</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>82.679</X><Y>6</Y><Z>10</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX8">
+      <Properties>
+        <string name="Name">Podium7</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>80</X><Y>6</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX9">
+      <Properties>
+        <string name="Name">Podium8</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>82.679</X><Y>6</Y><Z>-10</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX10">
+      <Properties>
+        <string name="Name">Podium9</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>90</X><Y>6</Y><Z>-17.321</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX11">
+      <Properties>
+        <string name="Name">Podium10</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>100</X><Y>6</Y><Z>-20</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX12">
+      <Properties>
+        <string name="Name">Podium11</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>110</X><Y>6</Y><Z>-17.321</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX13">
+      <Properties>
+        <string name="Name">Podium12</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>200</R><G>200</G><B>220</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>1</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>117.321</X><Y>6</Y><Z>-10</Z></Vector3>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

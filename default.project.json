@@ -7,6 +7,9 @@
       "$className": "Workspace",
       "GameMap": {
         "$path": "assets/GameMap.rbxmx"
+      },
+      "ShowcasePlaza": {
+        "$path": "assets/ShowcasePlaza.rbxmx"
       }
     },
 

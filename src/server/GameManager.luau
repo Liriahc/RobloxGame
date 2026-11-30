@@ -38,6 +38,12 @@ local function applyPet(player)
     bodyColors.RightArmColor3 = pet.Color
     bodyColors.LeftLegColor3 = pet.Color
     bodyColors.RightLegColor3 = pet.Color
+
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local petName = leaderstats and leaderstats:FindFirstChild("PetName")
+    if petName then
+        petName.Value = pet.Name
+    end
 end
 
 local function teleport(player, cframe)
@@ -199,6 +205,11 @@ local function onPlayerAdded(player)
     best.Name = "Terbaik"
     best.Parent = leaderstats
 
+    local petName = Instance.new("StringValue")
+    petName.Name = "PetName"
+    petName.Value = Config.Pets[1].Name
+    petName.Parent = leaderstats
+
     playerPet[player] = 1
 
     player.CharacterAdded:Connect(function()
@@ -223,15 +234,19 @@ petEvent.OnServerEvent:Connect(function(player, petIndex)
     if not pet then return end
 
     local leaderstats = player:FindFirstChild("leaderstats")
-    local coins = leaderstats and leaderstats:FindFirstChild("Koin")
-    if not coins then return end
+    if not leaderstats then return end
 
-    if coins.Value < pet.Cost then
-        notify(player, "Koin belum cukup untuk " .. pet.Name)
+    local currency = pet.Currency or "coins"
+    local statName = currency == "tokens" and "Token" or "Koin"
+    local stat = leaderstats:FindFirstChild(statName)
+    if not stat then return end
+
+    if stat.Value < pet.Cost then
+        notify(player, (currency == "tokens" and "Token" or "Koin") .. " belum cukup untuk " .. pet.Name)
         return
     end
 
-    coins.Value -= pet.Cost
+    stat.Value -= pet.Cost
     playerPet[player] = petIndex
     applyPet(player)
     notify(player, "Sekarang pakai " .. pet.Name .. "!")
