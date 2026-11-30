@@ -44,7 +44,7 @@ RobloxGame/
 
 ## Jalankan
 1. `rojo serve` di folder ini (aktif di `localhost:34872`).
-2. Di Studio, buka `RobloxGame.rbxl`, klik **Rojo → Connect**.
-3.Play untuk tes.
+2. Di Studio, buka `PawsGame.rbxl`, klik **Rojo → Connect**.
+3. Play untuk tes.
 
 Place `.rbxl` sengaja tidak di-commit; yang di Git adalah source + konfigurasi Rojo.
