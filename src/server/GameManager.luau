@@ -62,14 +62,13 @@ local function addCoins(player, amount)
     end
 end
 
-local function setupCoins(folder)
-    local coins = {}
-
+-- Pasang event untuk checkpoint, finish, dan koin yang sudah ada di GameMap.
+local function wireMap(folder)
     for _, part in ipairs(folder:GetChildren()) do
-        if part.Name:match("^Coin") then
-            table.insert(coins, part)
-            coinDebounce[part] = {}
+        local name = part.Name
 
+        if name:match("^Coin") then
+            coinDebounce[part] = {}
             part.Touched:Connect(function(hit)
                 local player = Players:GetPlayerFromCharacter(hit.Parent)
                 if not player then return end
@@ -88,66 +87,22 @@ local function setupCoins(folder)
                     coinDebounce[part][player] = nil
                 end)
             end)
-        end
-    end
 
-    return coins
-end
-
-local function buildMap()
-    local folder = Instance.new("Folder")
-    folder.Name = "GameMap"
-    folder.Parent = workspace
-
-    for i = 1, Config.PlatformCount do
-        local x = math.sin(i * 0.85) * Config.PathAmplitude
-        local y = Config.BaseY + (i - 1) * Config.RisePerPlatform
-        local z = Config.StartZ - (i - 1) * Config.PlatformStep
-
-        local platform = Instance.new("Part")
-        platform.Name = "Platform" .. i
-        platform.Size = Vector3.new(14, 1, 14)
-        platform.Position = Vector3.new(x, y, z)
-        platform.Anchored = true
-        platform.Color = Config.PlatformColors[(i - 1) % #Config.PlatformColors + 1]
-        platform.Parent = folder
-
-        -- Penanda checkpoint
-        if i == 4 or i == 8 then
-            local marker = Instance.new("Part")
-            marker.Name = "Checkpoint" .. i
-            marker.Size = Vector3.new(4, 0.4, 4)
-            marker.Position = Vector3.new(x, y + 0.7, z)
-            marker.Anchored = true
-            marker.CanTouch = true
-            marker.Color = Color3.fromRGB(120, 255, 180)
-            marker.Material = Enum.Material.Neon
-            marker.Parent = folder
-
+        elseif name:match("^Checkpoint") then
             local markerDebounce = {}
-            marker.Touched:Connect(function(hit)
+            local cx, cy, cz = part.Position.X, part.Position.Y, part.Position.Z
+            part.Touched:Connect(function(hit)
                 local player = Players:GetPlayerFromCharacter(hit.Parent)
                 if not player or markerDebounce[player] then return end
                 markerDebounce[player] = true
-                checkpoints[player] = CFrame.new(x, y + 4, z)
-                notify(player, "Checkpoint " .. i .. "!")
+                checkpoints[player] = CFrame.new(cx, cy + 4, cz)
+                notify(player, name .. "!")
                 task.delay(2, function() markerDebounce[player] = nil end)
             end)
-        end
 
-        -- Garis finish
-        if i == Config.PlatformCount then
-            local finish = Instance.new("Part")
-            finish.Name = "Finish"
-            finish.Size = Vector3.new(12, 0.5, 4)
-            finish.Position = Vector3.new(x, y + 0.8, z)
-            finish.Anchored = true
-            finish.Color = Color3.fromRGB(255, 220, 80)
-            finish.Material = Enum.Material.Neon
-            finish.Parent = folder
-
+        elseif name == "Finish" then
             local finishDebounce = {}
-            finish.Touched:Connect(function(hit)
+            part.Touched:Connect(function(hit)
                 local player = Players:GetPlayerFromCharacter(hit.Parent)
                 if not player or finishDebounce[player] then return end
                 finishDebounce[player] = true
@@ -167,21 +122,67 @@ local function buildMap()
                 task.delay(2, function() finishDebounce[player] = nil end)
             end)
         end
+    end
+end
 
-        -- Koin di atas tiap platform
-        for c = 1, 3 do
-            local coin = Instance.new("Part")
-            coin.Name = "Coin" .. i .. "_" .. c
-            coin.Size = Vector3.new(1.2, 1.2, 1.2)
-            coin.Position = Vector3.new(x + (c - 2) * 3.5, y + 3, z)
-            coin.Shape = Enum.PartType.Cylinder
-            coin.Color = Color3.fromRGB(255, 215, 60)
-            coin.Material = Enum.Material.Neon
-            coin.Anchored = true
-            coin.Parent = folder
+-- Pakai peta statis dari Rojo kalau ada; kalau nggak ada, buat cadangan saat runtime.
+local function buildMap()
+    local folder = workspace:FindFirstChild("GameMap")
+
+    if not folder then
+        folder = Instance.new("Folder")
+        folder.Name = "GameMap"
+        folder.Parent = workspace
+
+        for i = 1, Config.PlatformCount do
+            local x = math.sin(i * 0.85) * Config.PathAmplitude
+            local y = Config.BaseY + (i - 1) * Config.RisePerPlatform
+            local z = Config.StartZ - (i - 1) * Config.PlatformStep
+
+            local platform = Instance.new("Part")
+            platform.Name = "Platform" .. i
+            platform.Size = Vector3.new(14, 1, 14)
+            platform.Position = Vector3.new(x, y, z)
+            platform.Anchored = true
+            platform.Color = Config.PlatformColors[(i - 1) % #Config.PlatformColors + 1]
+            platform.Parent = folder
+
+            if i == 4 or i == 8 then
+                local marker = Instance.new("Part")
+                marker.Name = "Checkpoint" .. i
+                marker.Size = Vector3.new(4, 0.4, 4)
+                marker.Position = Vector3.new(x, y + 0.7, z)
+                marker.Anchored = true
+                marker.Color = Color3.fromRGB(120, 255, 180)
+                marker.Material = Enum.Material.Neon
+                marker.Parent = folder
+            end
+
+            if i == Config.PlatformCount then
+                local finish = Instance.new("Part")
+                finish.Name = "Finish"
+                finish.Size = Vector3.new(12, 0.5, 4)
+                finish.Position = Vector3.new(x, y + 0.8, z)
+                finish.Anchored = true
+                finish.Color = Color3.fromRGB(255, 220, 80)
+                finish.Material = Enum.Material.Neon
+                finish.Parent = folder
+            end
+
+            for c = 1, 3 do
+                local coin = Instance.new("Part")
+                coin.Name = "Coin" .. i .. "_" .. c
+                coin.Size = Vector3.new(1.2, 1.2, 1.2)
+                coin.Position = Vector3.new(x + (c - 2) * 3.5, y + 3, z)
+                coin.Color = Color3.fromRGB(255, 215, 60)
+                coin.Material = Enum.Material.Neon
+                coin.Anchored = true
+                coin.Parent = folder
+            end
         end
     end
 
+    wireMap(folder)
     return folder
 end
 
@@ -268,7 +269,6 @@ end)
 
 function GameManager.start()
     buildMap()
-    setupCoins(workspace:WaitForChild("GameMap"))
 
     Players.PlayerAdded:Connect(onPlayerAdded)
     for _, player in ipairs(Players:GetPlayers()) do

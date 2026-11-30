@@ -3,6 +3,13 @@
   "tree": {
     "$className": "DataModel",
 
+    "Workspace": {
+      "$className": "Workspace",
+      "GameMap": {
+        "$path": "assets/GameMap.rbxmx"
+      }
+    },
+
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "Server": {

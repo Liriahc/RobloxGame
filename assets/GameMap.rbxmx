@@ -1,0 +1,466 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Folder" referent="RBX0">
+    <Properties><string name="Name">GameMap</string></Properties>
+    <Item class="Part" referent="RBX1">
+      <Properties>
+        <string name="Name">Platform1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>183</G><B>197</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>3.756</X><Y>5</Y><Z>14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX2">
+      <Properties>
+        <string name="Name">Coin1_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>0.256</X><Y>8</Y><Z>14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX3">
+      <Properties>
+        <string name="Name">Coin1_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>3.756</X><Y>8</Y><Z>14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX4">
+      <Properties>
+        <string name="Name">Coin1_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>7.256</X><Y>8</Y><Z>14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX5">
+      <Properties>
+        <string name="Name">Platform2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>180</R><G>226</G><B>255</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>4.958</X><Y>5.5</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX6">
+      <Properties>
+        <string name="Name">Coin2_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>1.458</X><Y>8.5</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX7">
+      <Properties>
+        <string name="Name">Coin2_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>4.958</X><Y>8.5</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX8">
+      <Properties>
+        <string name="Name">Coin2_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>8.458</X><Y>8.5</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX9">
+      <Properties>
+        <string name="Name">Platform3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>203</R><G>255</G><B>197</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>2.788</X><Y>6</Y><Z>-14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX10">
+      <Properties>
+        <string name="Name">Coin3_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-0.712</X><Y>9</Y><Z>-14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX11">
+      <Properties>
+        <string name="Name">Coin3_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>2.788</X><Y>9</Y><Z>-14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX12">
+      <Properties>
+        <string name="Name">Coin3_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>6.288</X><Y>9</Y><Z>-14</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX13">
+      <Properties>
+        <string name="Name">Platform4</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>235</G><B>168</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>-1.278</X><Y>6.5</Y><Z>-28</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX14">
+      <Properties>
+        <string name="Name">Coin4_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-4.778</X><Y>9.5</Y><Z>-28</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX15">
+      <Properties>
+        <string name="Name">Coin4_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-1.278</X><Y>9.5</Y><Z>-28</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX16">
+      <Properties>
+        <string name="Name">Coin4_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>2.222</X><Y>9.5</Y><Z>-28</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX17">
+      <Properties>
+        <string name="Name">Checkpoint4</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>120</R><G>255</G><B>180</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>0.4</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>-1.278</X><Y>7.2</Y><Z>-28</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX18">
+      <Properties>
+        <string name="Name">Platform5</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>211</R><G>190</G><B>255</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>-4.475</X><Y>7</Y><Z>-42</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX19">
+      <Properties>
+        <string name="Name">Coin5_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-7.975</X><Y>10</Y><Z>-42</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX20">
+      <Properties>
+        <string name="Name">Coin5_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-4.475</X><Y>10</Y><Z>-42</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX21">
+      <Properties>
+        <string name="Name">Coin5_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-0.975</X><Y>10</Y><Z>-42</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX22">
+      <Properties>
+        <string name="Name">Platform6</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>183</G><B>197</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>-4.629</X><Y>7.5</Y><Z>-56</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX23">
+      <Properties>
+        <string name="Name">Coin6_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-8.129</X><Y>10.5</Y><Z>-56</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX24">
+      <Properties>
+        <string name="Name">Coin6_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-4.629</X><Y>10.5</Y><Z>-56</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX25">
+      <Properties>
+        <string name="Name">Coin6_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-1.129</X><Y>10.5</Y><Z>-56</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX26">
+      <Properties>
+        <string name="Name">Platform7</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>180</R><G>226</G><B>255</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>-1.635</X><Y>8</Y><Z>-70</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX27">
+      <Properties>
+        <string name="Name">Coin7_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-5.135</X><Y>11</Y><Z>-70</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX28">
+      <Properties>
+        <string name="Name">Coin7_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-1.635</X><Y>11</Y><Z>-70</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX29">
+      <Properties>
+        <string name="Name">Coin7_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>1.865</X><Y>11</Y><Z>-70</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX30">
+      <Properties>
+        <string name="Name">Platform8</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>203</R><G>255</G><B>197</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>2.471</X><Y>8.5</Y><Z>-84</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX31">
+      <Properties>
+        <string name="Name">Coin8_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-1.029</X><Y>11.5</Y><Z>-84</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX32">
+      <Properties>
+        <string name="Name">Coin8_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>2.471</X><Y>11.5</Y><Z>-84</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX33">
+      <Properties>
+        <string name="Name">Coin8_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>5.971</X><Y>11.5</Y><Z>-84</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX34">
+      <Properties>
+        <string name="Name">Checkpoint8</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>120</R><G>255</G><B>180</B></Color3>
+        <Vector3 name="Size"><X>4</X><Y>0.4</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>2.471</X><Y>9.2</Y><Z>-84</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX35">
+      <Properties>
+        <string name="Name">Platform9</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>235</G><B>168</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>4.896</X><Y>9</Y><Z>-98</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX36">
+      <Properties>
+        <string name="Name">Coin9_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>1.396</X><Y>12</Y><Z>-98</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX37">
+      <Properties>
+        <string name="Name">Coin9_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>4.896</X><Y>12</Y><Z>-98</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX38">
+      <Properties>
+        <string name="Name">Coin9_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>8.396</X><Y>12</Y><Z>-98</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX39">
+      <Properties>
+        <string name="Name">Platform10</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>211</R><G>190</G><B>255</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>3.992</X><Y>9.5</Y><Z>-112</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX40">
+      <Properties>
+        <string name="Name">Coin10_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>0.492</X><Y>12.5</Y><Z>-112</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX41">
+      <Properties>
+        <string name="Name">Coin10_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>3.992</X><Y>12.5</Y><Z>-112</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX42">
+      <Properties>
+        <string name="Name">Coin10_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>7.492</X><Y>12.5</Y><Z>-112</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX43">
+      <Properties>
+        <string name="Name">Platform11</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>183</G><B>197</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>0.374</X><Y>10</Y><Z>-126</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX44">
+      <Properties>
+        <string name="Name">Coin11_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-3.126</X><Y>13</Y><Z>-126</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX45">
+      <Properties>
+        <string name="Name">Coin11_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>0.374</X><Y>13</Y><Z>-126</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX46">
+      <Properties>
+        <string name="Name">Coin11_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>3.874</X><Y>13</Y><Z>-126</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX47">
+      <Properties>
+        <string name="Name">Platform12</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>180</R><G>226</G><B>255</B></Color3>
+        <Vector3 name="Size"><X>14</X><Y>1</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>-3.499</X><Y>10.5</Y><Z>-140</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX48">
+      <Properties>
+        <string name="Name">Coin12_1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-6.999</X><Y>13.5</Y><Z>-140</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX49">
+      <Properties>
+        <string name="Name">Coin12_2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>-3.499</X><Y>13.5</Y><Z>-140</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX50">
+      <Properties>
+        <string name="Name">Coin12_3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>215</G><B>60</B></Color3>
+        <Vector3 name="Size"><X>1.2</X><Y>1.2</Y><Z>1.2</Z></Vector3>
+        <Vector3 name="Position"><X>0.001</X><Y>13.5</Y><Z>-140</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX51">
+      <Properties>
+        <string name="Name">Finish</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>255</R><G>220</G><B>80</B></Color3>
+        <Vector3 name="Size"><X>12</X><Y>0.5</Y><Z>4</Z></Vector3>
+        <Vector3 name="Position"><X>-3.499</X><Y>11.3</Y><Z>-140</Z></Vector3>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
