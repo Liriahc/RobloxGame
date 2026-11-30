@@ -1,12 +1,11 @@
--- Simpan progres pemain. Pakai DataStore kalau tersedia, fallback ke memory di Studio.
+-- Simpan progres pemain. DataStore kalau tersedia, fallback memory di place lokal.
 local DataStoreService = game:GetService("DataStoreService")
 
 local SaveManager = {}
 local cache = {}
 
--- GetDataStore gagal di place lokal yang belum di-publish; pakai fallback memory.
 local ok, store = pcall(function()
-    return DataStoreService:GetDataStore("PawsSave_v1")
+    return DataStoreService:GetDataStore("PawsRanchSave_v1")
 end)
 if not ok then
     store = nil
@@ -19,24 +18,32 @@ local function defaults()
         dailyCoins = 0,
         claimed = {},
         tokens = 0,
+        petIndex = 1,
+        stats = { hunger = 50, happiness = 50, cleanliness = 50, growth = 0 },
     }
 end
 
 function SaveManager.load(player)
     local key = "p_" .. player.UserId
-    local ok, data = false, nil
+    local okLoad, data = false, nil
     if store then
-        ok, data = pcall(function()
+        okLoad, data = pcall(function()
             return store:GetAsync(key)
         end)
     end
 
-    if ok and type(data) == "table" then
+    if okLoad and type(data) == "table" then
         data.claimed = data.claimed or {}
         data.dailyCoins = data.dailyCoins or 0
         data.tokens = data.tokens or 0
         data.streak = data.streak or 0
         data.lastDay = data.lastDay or ""
+        data.petIndex = data.petIndex or 1
+        data.stats = data.stats or {}
+        data.stats.hunger = data.stats.hunger or 50
+        data.stats.happiness = data.stats.happiness or 50
+        data.stats.cleanliness = data.stats.cleanliness or 50
+        data.stats.growth = data.stats.growth or 0
         cache[player] = data
         return data
     end
@@ -52,9 +59,7 @@ end
 
 function SaveManager.save(player)
     local data = cache[player]
-    if not data then return end
-
-    if not store then return end
+    if not data or not store then return end
 
     pcall(function()
         store:SetAsync("p_" .. player.UserId, data)

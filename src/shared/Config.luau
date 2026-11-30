@@ -1,22 +1,12 @@
--- Konfigurasi permainan "Petualangan Paws"
+-- Konfigurasi "Paws Ranch" - game pelihara hewan
 local Config = {
-    RoundTime = 45,
-    FallY = -30,
-    StartCFrame = CFrame.new(0, 7, 14),
-
-    PlatformCount = 12,
-    PlatformStep = 14,
-    StartZ = 14,
-    PathAmplitude = 5,
-    BaseY = 5,
-    RisePerPlatform = 0.5,
-
-    CoinRespawn = 4,
-    FinishBonusPerSecond = 2,
-
-    -- Showcase Plaza
+    StartCFrame = CFrame.new(0, 4, 18),
     PlazaCFrame = CFrame.new(100, 9, 15),
+
     PodiumCount = 12,
+    CoinPerCare = 3,
+    CareGain = 25,
+    GrowthPerCare = 8,
 
     PlatformColors = {
         Color3.fromRGB(255, 183, 197),
@@ -35,16 +25,16 @@ local Config = {
         Exclusive = Color3.fromRGB(255, 90, 120),
     },
 
-    -- Currency: "coins" (Koin) atau "tokens" (Token event)
+    -- Hewan ternak di awal, fantasi di tier tinggi
     Pets = {
-        { Name = "Kucing",  Tier = "Common",    Cost = 0,   Currency = "coins",  Color = Color3.fromRGB(255, 180, 90) },
-        { Name = "Anjing",  Tier = "Rare",      Cost = 50,  Currency = "coins",  Color = Color3.fromRGB(120, 200, 255) },
-        { Name = "Rubah",   Tier = "Epic",      Cost = 150, Currency = "coins",  Color = Color3.fromRGB(255, 130, 90) },
-        { Name = "Naga",    Tier = "Legendary", Cost = 300, Currency = "coins",  Color = Color3.fromRGB(150, 100, 255) },
-        { Name = "Phoenix", Tier = "Mythic",    Cost = 10,  Currency = "tokens", Color = Color3.fromRGB(255, 205, 70) },
+        { Name = "Ayam",     Tier = "Common",    Cost = 0,   Currency = "coins",  Color = Color3.fromRGB(255, 215, 90) },
+        { Name = "Kambing",  Tier = "Rare",      Cost = 50,  Currency = "coins",  Color = Color3.fromRGB(235, 230, 220) },
+        { Name = "Kuda",     Tier = "Epic",      Cost = 150, Currency = "coins",  Color = Color3.fromRGB(140, 100, 80) },
+        { Name = "Naga",     Tier = "Legendary", Cost = 300, Currency = "coins",  Color = Color3.fromRGB(150, 100, 255) },
+        { Name = "Phoenix",  Tier = "Mythic",    Cost = 10,  Currency = "tokens", Color = Color3.fromRGB(255, 205, 70) },
     },
 
-    -- Daily quest: kumpulkan koin hari ini → dapat Token event
+    -- Quest harian: rawat hewan sampai dapat koin
     Quests = {
         { CoinGoal = 20,  TokenReward = 2, Label = "Kumpulkan 20 koin hari ini" },
         { CoinGoal = 50,  TokenReward = 3, Label = "Kumpulkan 50 koin hari ini" },

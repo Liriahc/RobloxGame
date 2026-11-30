@@ -1,50 +1,47 @@
-# Petualangan Paws 🐾
+# 🐾 Paws Ranch — Game Pelihara Hewan
 
-Game obby pendek bertema hewan lucu untuk Roblox, dengan progresi dan fitur pamer.
+Game Roblox bertema **pelihara hewan** (bukan obby). Rawat hewan dari Ayam → Kambing → Kuda → Naga → Phoenix, lalu pamerkan di Showcase Plaza.
 
-## Cara main
-- Lompat antar 12 pulau apung menuju garis **Finish** (45 detik).
-- Kumpulkan koin kuning (muncul lagi setelah beberapa detik).
-- **Checkpoint** di pulau 4 & 8 — kalau jatuh, kembali ke checkpoint terakhir.
-- Finish dalam waktu tersisa → bonus koin.
-- Koin dipakai untuk membuka pet: Kucing → Anjing → Rubah → Naga.
-- **Token** dari daily quest dipakai untuk pet event **Phoenix (Mythic)**.
+## Konsep
+- Dunia di **dataran**: rumput, kandang, lumbung, kolam, tempat makan.
+- Hewan ternak di awal, hewan fantasi di tier tinggi.
+- Pemain merawat: **Makan** (5 koin), **Bersih** (gratis), **Main** (gratis).
+- Tiap rawatan menaikkan stat (Kenyang / Senang / Bersih) dan **Growth**.
+- Growth 100% → **Evolusi** ke hewan berikutnya (butuh Koin atau Token).
+- Pamer di Plaza lewat podium berisi kartu profil + HEWAN sesuai tier.
 
-## Sprint 2 — Plaza & progresi
-- Tombol **Ke Plaza** / **Ke Obby** di HUD.
-- **Showcase Plaza**: 12 podium, tiap player dapat podium dengan profile card (nama, tier pet, streak) dan bola pet berwarna sesuai tier.
-- **Daily quest**: kumpulkan 20 / 50 / 100 koin per hari → 2 / 3 / 5 Token event. Reset tiap hari UTC.
-- **Streak login**: naik tiap hari berturut-turut; judul podium berubah (Pemula → Rajin → Setia).
-- Progres disimpan ke DataStore kalau tersedia; di Studio pakai fallback memory.
-
-## Fly khusus Studio
-Di Play, tekan **F** untuk fly. WASD gerak, Q/E turun/naik, I/J/K/L putar kamera. Nonaktif di game published.
+## Economy & progresi
+- **Koin**: hadiah rawat (+3 tiap aksi), dipakai beli makanan & evolusi.
+- **Token**: dari daily quest, dipakai evolusi ke **Phoenix (Mythic)**.
+- **Daily quest**: kumpulkan 20 / 50 / 100 koin → 2 / 3 / 5 Token.
+- **Streak login**: Pemula → Rajin → Setia (muncul di kartu podium).
+- Free player bisa tetap naik tier dengan rajin; paid item murni kosmetik (fitur lanjutan).
 
 ## Struktur
-
 ```
 RobloxGame/
-├── default.project.json        # Mapping Rojo -> Studio
+├── default.project.json
 ├── assets/
-│   ├── GameMap.rbxmx           # Peta obby statis (kelihatan di editor)
-│   └── ShowcasePlaza.rbxmx     # Plaza + 12 podium
+│   ├── PetRanch.rbxmx        # Peternakan (dataran)
+│   └── ShowcasePlaza.rbxmx   # Plaza + 12 podium
 └── src/
     ├── server/
     │   ├── init.server.luau
-    │   ├── GameManager.luau    # Obby, koin, pet, leaderstats
-    │   ├── FeaturesManager.luau# Plaza, podium, quest, streak, teleport
-    │   └── SaveManager.luau    # DataStore + fallback
+    │   ├── GameManager.luau     # Rawat, evolusi, leaderstats
+    │   ├── FeaturesManager.luau # Plaza, podium, quest, streak, teleport
+    │   ├── SaveManager.luau     # DataStore + fallback memory
+    │   └── VisualsManager.luau  # Tampilan ranch & plaza
     ├── client/
     │   ├── init.client.luau
-    │   ├── UI.luau             # HUD koin/waktu/token/streak/quest
-    │   └── FlyTest.luau
+    │   ├── UI.luau              # HUD stat hewan
+    │   └── FlyTest.luau         # Fly khusus Studio (F)
     └── shared/
-        └── Config.luau         # Angka, warna, tier, quest
+        └── Config.luau
 ```
 
 ## Jalankan
-1. `rojo serve` di folder ini (aktif di `localhost:34872`).
-2. Di Studio, buka `PawsGame.rbxl`, klik **Rojo → Connect**.
-3. Play untuk tes.
+1. Buka `PawsGame.rbxl` di Roblox Studio.
+2. Rojo connect di `localhost:34872` (atau pakai MCP yang sudah terhubung).
+3. Play → tekan tombol **Makan / Bersih / Main / Evolusi**.
 
-Place `.rbxl` sengaja tidak di-commit; yang di Git adalah source + konfigurasi Rojo.
+Place `.rbxl` tidak di-commit; yang di Git adalah source + konfigurasi Rojo.

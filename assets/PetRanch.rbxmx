@@ -1,0 +1,313 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">
+  <External>null</External>
+  <External>nil</External>
+  <Item class="Folder" referent="RBX0">
+    <Properties><string name="Name">PetRanch</string></Properties>
+    <Item class="Part" referent="RBX1">
+      <Properties>
+        <string name="Name">RanchGround</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.411765</R><G>0.725490</G><B>0.372549</B></Color3>
+        <Vector3 name="Size"><X>120</X><Y>1</Y><Z>120</Z></Vector3>
+        <Vector3 name="Position"><X>0</X><Y>-0.5</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX2">
+      <Properties>
+        <string name="Name">Barn</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.607843</R><G>0.333333</G><B>0.254902</B></Color3>
+        <Vector3 name="Size"><X>16</X><Y>10</Y><Z>14</Z></Vector3>
+        <Vector3 name="Position"><X>-30</X><Y>5</Y><Z>-25</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX3">
+      <Properties>
+        <string name="Name">BarnRoof</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.745098</R><G>0.392157</G><B>0.313725</B></Color3>
+        <Vector3 name="Size"><X>18</X><Y>2</Y><Z>16</Z></Vector3>
+        <Vector3 name="Position"><X>-30</X><Y>11</Y><Z>-25</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX4">
+      <Properties>
+        <string name="Name">Pond</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.313725</R><G>0.666667</G><B>0.901961</B></Color3>
+        <Vector3 name="Size"><X>18</X><Y>0.5</Y><Z>18</Z></Vector3>
+        <Vector3 name="Position"><X>30</X><Y>0</Y><Z>20</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX5">
+      <Properties>
+        <string name="Name">FeedTrough</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.627451</R><G>0.431373</G><B>0.274510</B></Color3>
+        <Vector3 name="Size"><X>8</X><Y>1</Y><Z>3</Z></Vector3>
+        <Vector3 name="Position"><X>0</X><Y>0.5</Y><Z>12</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX6">
+      <Properties>
+        <string name="Name">Pen1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>1.000000</R><G>0.717647</G><B>0.772549</B></Color3>
+        <Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
+        <Vector3 name="Position"><X>22</X><Y>0.25</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX7">
+      <Properties>
+        <string name="Name">Pen2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.705882</R><G>0.886275</G><B>1.000000</B></Color3>
+        <Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
+        <Vector3 name="Position"><X>6.798</X><Y>0.25</Y><Z>20.923</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX8">
+      <Properties>
+        <string name="Name">Pen3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.796078</R><G>1.000000</G><B>0.772549</B></Color3>
+        <Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
+        <Vector3 name="Position"><X>-17.798</X><Y>0.25</Y><Z>12.931</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX9">
+      <Properties>
+        <string name="Name">Pen4</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>1.000000</R><G>0.921569</G><B>0.658824</B></Color3>
+        <Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
+        <Vector3 name="Position"><X>-17.798</X><Y>0.25</Y><Z>-12.931</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX10">
+      <Properties>
+        <string name="Name">Pen5</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.827451</R><G>0.745098</G><B>1.000000</B></Color3>
+        <Vector3 name="Size"><X>10</X><Y>0.5</Y><Z>10</Z></Vector3>
+        <Vector3 name="Position"><X>6.798</X><Y>0.25</Y><Z>-20.923</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX11">
+      <Properties>
+        <string name="Name">Fence1</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>58</X><Y>2</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX12">
+      <Properties>
+        <string name="Name">Fence2</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>56.024</X><Y>2</Y><Z>15.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX13">
+      <Properties>
+        <string name="Name">Fence3</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>50.229</X><Y>2</Y><Z>29</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX14">
+      <Properties>
+        <string name="Name">Fence4</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>41.012</X><Y>2</Y><Z>41.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX15">
+      <Properties>
+        <string name="Name">Fence5</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>29</X><Y>2</Y><Z>50.229</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX16">
+      <Properties>
+        <string name="Name">Fence6</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>15.012</X><Y>2</Y><Z>56.024</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX17">
+      <Properties>
+        <string name="Name">Fence7</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>0</X><Y>2</Y><Z>58</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX18">
+      <Properties>
+        <string name="Name">Fence8</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-15.012</X><Y>2</Y><Z>56.024</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX19">
+      <Properties>
+        <string name="Name">Fence9</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-29</X><Y>2</Y><Z>50.229</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX20">
+      <Properties>
+        <string name="Name">Fence10</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-41.012</X><Y>2</Y><Z>41.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX21">
+      <Properties>
+        <string name="Name">Fence11</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-50.229</X><Y>2</Y><Z>29</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX22">
+      <Properties>
+        <string name="Name">Fence12</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-56.024</X><Y>2</Y><Z>15.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX23">
+      <Properties>
+        <string name="Name">Fence13</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-58</X><Y>2</Y><Z>0</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX24">
+      <Properties>
+        <string name="Name">Fence14</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-56.024</X><Y>2</Y><Z>-15.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX25">
+      <Properties>
+        <string name="Name">Fence15</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-50.229</X><Y>2</Y><Z>-29</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX26">
+      <Properties>
+        <string name="Name">Fence16</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-41.012</X><Y>2</Y><Z>-41.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX27">
+      <Properties>
+        <string name="Name">Fence17</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-29</X><Y>2</Y><Z>-50.229</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX28">
+      <Properties>
+        <string name="Name">Fence18</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>-15.012</X><Y>2</Y><Z>-56.024</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX29">
+      <Properties>
+        <string name="Name">Fence19</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>0</X><Y>2</Y><Z>-58</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX30">
+      <Properties>
+        <string name="Name">Fence20</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>15.012</X><Y>2</Y><Z>-56.024</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX31">
+      <Properties>
+        <string name="Name">Fence21</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>29</X><Y>2</Y><Z>-50.229</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX32">
+      <Properties>
+        <string name="Name">Fence22</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>41.012</X><Y>2</Y><Z>-41.012</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX33">
+      <Properties>
+        <string name="Name">Fence23</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>50.229</X><Y>2</Y><Z>-29</Z></Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="RBX34">
+      <Properties>
+        <string name="Name">Fence24</string>
+        <bool name="Anchored">true</bool>
+        <Color3 name="Color"><R>0.784314</R><G>0.705882</G><B>0.549020</B></Color3>
+        <Vector3 name="Size"><X>1</X><Y>4</Y><Z>1</Z></Vector3>
+        <Vector3 name="Position"><X>56.024</X><Y>2</Y><Z>-15.012</Z></Vector3>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>

@@ -217,9 +217,9 @@ plazaEvent.OnServerEvent:Connect(function(player, action)
     if action == "plaza" then
         root.CFrame = Config.PlazaCFrame
         notify(player, "Selamat datang di Showcase Plaza!")
-    elseif action == "obby" then
+    elseif action == "ranch" then
         root.CFrame = Config.StartCFrame
-        notify(player, "Kembali ke obby!")
+        notify(player, "Kembali ke ranch!")
     end
 end)
 

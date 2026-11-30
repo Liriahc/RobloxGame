@@ -1,4 +1,4 @@
--- Bersihkan sisa objek lama dan rapikan tampilan obby + plaza.
+-- Rapikan tampilan pet ranch & plaza.
 local VisualsManager = {}
 
 local LEGACY_NAMES = {
@@ -7,6 +7,7 @@ local LEGACY_NAMES = {
     "TestPart",
     "Baseplate",
     "Part",
+    "GameMap",
 }
 
 local function cleanupLegacy()
@@ -25,25 +26,48 @@ local function setupLighting()
     lighting.FogColor = Color3.fromRGB(175, 200, 255)
 end
 
-local function enhanceMap()
-    local map = workspace:FindFirstChild("GameMap")
-    if not map then return end
+local function enhanceRanch()
+    local ranch = workspace:FindFirstChild("PetRanch")
+    if not ranch then return end
 
-    for _, part in ipairs(map:GetChildren()) do
-        if part.Name:match("^Coin") then
-            part.Shape = Enum.PartType.Cylinder
-            part.Orientation = Vector3.new(0, 0, 90)
-            part.Material = Enum.Material.Neon
-            part.Color = Color3.fromRGB(255, 215, 60)
-        elseif part.Name:match("^Checkpoint") then
-            part.Material = Enum.Material.Neon
-            part.Color = Color3.fromRGB(90, 255, 170)
-        elseif part.Name == "Finish" then
-            part.Material = Enum.Material.Neon
-            part.Color = Color3.fromRGB(255, 220, 80)
-        elseif part.Name:match("^Platform") then
+    local ground = ranch:FindFirstChild("RanchGround")
+    if ground then
+        ground.Material = Enum.Material.Grass
+    end
+
+    local pond = ranch:FindFirstChild("Pond")
+    if pond then
+        pond.Material = Enum.Material.Water
+        pond.Transparency = 0.25
+    end
+
+    for _, part in ipairs(ranch:GetChildren()) do
+        if part.Name:match("^Pen") then
             part.Material = Enum.Material.SmoothPlastic
+        elseif part.Name:match("^Fence") then
+            part.Material = Enum.Material.Wood
         end
+    end
+
+    if not ranch:FindFirstChild("RanchSign") then
+        local gui = Instance.new("BillboardGui")
+        gui.Name = "RanchSign"
+        gui.Adornee = ground
+        gui.Size = UDim2.new(0, 600, 0, 120)
+        gui.StudsOffset = Vector3.new(0, 10, 0)
+        gui.AlwaysOnTop = true
+        gui.MaxDistance = 300
+        gui.Parent = ranch
+
+        local label = Instance.new("TextLabel")
+        label.Size = UDim2.new(1, 0, 1, 0)
+        label.BackgroundTransparency = 1
+        label.Font = Enum.Font.FredokaOne
+        label.TextSize = 52
+        label.TextColor3 = Color3.fromRGB(255, 235, 120)
+        label.TextStrokeTransparency = 0.4
+        label.Text = "🐾 PAWS RANCH 🐾"
+        label.Parent = gui
     end
 end
 
@@ -64,7 +88,6 @@ local function enhancePlaza()
         end
     end
 
-    -- Pilar dekoratif mengelilingi plaza
     for i = 1, 12 do
         if not plaza:FindFirstChild("PlazaPillar" .. i) then
             local angle = (i - 1) / 12 * math.pi * 2
@@ -83,7 +106,6 @@ local function enhancePlaza()
         end
     end
 
-    -- Papan nama plaza
     if not base or plaza:FindFirstChild("PlazaSign") then return end
 
     local gui = Instance.new("BillboardGui")
@@ -111,10 +133,8 @@ local function createSpawn()
     local spawn = Instance.new("SpawnLocation")
     spawn.Name = "PawsSpawn"
     spawn.Size = Vector3.new(6, 1, 6)
-    spawn.Position = Vector3.new(0, 6, 14)
+    spawn.Position = Vector3.new(0, 4, 18)
     spawn.Anchored = true
-    spawn.Enabled = true
-    spawn.Duration = 0
     spawn.Color = Color3.fromRGB(255, 183, 197)
     spawn.Parent = workspace
 end
@@ -122,7 +142,7 @@ end
 function VisualsManager.start()
     cleanupLegacy()
     setupLighting()
-    enhanceMap()
+    enhanceRanch()
     enhancePlaza()
     createSpawn()
 end

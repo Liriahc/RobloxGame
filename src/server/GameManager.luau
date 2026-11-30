@@ -1,63 +1,92 @@
--- Logika server untuk Petualangan Paws
+-- Logika server "Paws Ranch": rawat hewan, evolusi, koin, leaderstats.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
+local SaveManager = require(script.Parent.SaveManager)
 
 local GameManager = {}
 
 local hudEvent = Instance.new("RemoteEvent", ReplicatedStorage)
 hudEvent.Name = "HudEvent"
-local petEvent = Instance.new("RemoteEvent", ReplicatedStorage)
-petEvent.Name = "PetEvent"
+local ranchEvent = Instance.new("RemoteEvent", ReplicatedStorage)
+ranchEvent.Name = "RanchEvent"
 
-local checkpoints = {} -- player -> CFrame
-local roundEnds = {}   -- player -> os.clock()
-local playerPet = {}   -- player -> index
-local coinDebounce = {} -- coin -> {[player] = true}
+local playerData = {}
 
 local function notify(player, message)
     hudEvent:FireClient(player, { message = message })
 end
 
-local function applyPet(player)
-    local pet = Config.Pets[playerPet[player] or 1]
-    local character = player.Character
-    if not pet or not character then return end
+local function currentPet(player)
+    local data = playerData[player]
+    return Config.Pets[data and data.petIndex or 1]
+end
 
-    local bodyColors = character:FindFirstChild("BodyColors")
-    if not bodyColors then
-        bodyColors = Instance.new("BodyColors")
-        bodyColors.Parent = character
+local function updateDisplay(player)
+    local data = playerData[player]
+    local pet = currentPet(player)
+    local ranch = workspace:FindFirstChild("PetRanch")
+    if not ranch or not data then return end
+
+    local display = ranch:FindFirstChild("PetDisplay")
+    if not display then
+        display = Instance.new("Part")
+        display.Name = "PetDisplay"
+        display.Shape = Enum.PartType.Ball
+        display.Size = Vector3.new(4, 4, 4)
+        display.Position = Vector3.new(0, 3, 0)
+        display.Anchored = true
+        display.Parent = ranch
     end
-    bodyColors.HeadColor3 = pet.Color
-    bodyColors.TorsoColor3 = pet.Color
-    bodyColors.LeftArmColor3 = pet.Color
-    bodyColors.RightArmColor3 = pet.Color
-    bodyColors.LeftLegColor3 = pet.Color
-    bodyColors.RightLegColor3 = pet.Color
+    display.Color = pet.Color
+    display.Material = Enum.Material.Neon
 
+    local gui = ranch:FindFirstChild("PetDisplayGui")
+    if not gui then
+        gui = Instance.new("BillboardGui")
+        gui.Name = "PetDisplayGui"
+        gui.Adornee = display
+        gui.Size = UDim2.new(0, 420, 0, 110)
+        gui.StudsOffset = Vector3.new(0, 4, 0)
+        gui.AlwaysOnTop = true
+        gui.MaxDistance = 200
+        gui.Parent = ranch
+    end
+    local label = gui:FindFirstChild("Label")
+    if not label then
+        label = Instance.new("TextLabel")
+        label.Name = "Label"
+        label.Size = UDim2.new(1, 0, 1, 0)
+        label.BackgroundTransparency = 1
+        label.Font = Enum.Font.FredokaOne
+        label.TextSize = 30
+        label.TextStrokeTransparency = 0.4
+        label.Parent = gui
+    end
+    label.TextColor3 = Config.TierColors[pet.Tier] or Color3.new(1, 1, 1)
+    label.Text = player.Name .. "  [" .. pet.Tier .. "] " .. pet.Name ..
+        "  🌱 " .. math.floor(data.stats.growth) .. "%"
+end
+
+local function syncStat(player)
+    local data = playerData[player]
     local leaderstats = player:FindFirstChild("leaderstats")
-    local petName = leaderstats and leaderstats:FindFirstChild("PetName")
+    if not data or not leaderstats then return end
+
+    local petName = leaderstats:FindFirstChild("PetName")
     if petName then
-        petName.Value = pet.Name
+        petName.Value = currentPet(player).Name
     end
-end
 
-local function teleport(player, cframe)
-    local character = player.Character
-    local root = character and character:FindFirstChild("HumanoidRootPart")
-    if root then
-        root.CFrame = cframe
+    local tokenStat = leaderstats:FindFirstChild("Token")
+    if tokenStat then
+        tokenStat.Value = data.tokens
     end
-end
 
-local function startRound(player)
-    checkpoints[player] = Config.StartCFrame
-    roundEnds[player] = os.clock() + Config.RoundTime
-    teleport(player, Config.StartCFrame)
+    updateDisplay(player)
 end
 
 local function addCoins(player, amount)
@@ -68,223 +97,137 @@ local function addCoins(player, amount)
     end
 end
 
--- Pasang event untuk checkpoint, finish, dan koin yang sudah ada di GameMap.
-local function wireMap(folder)
-    for _, part in ipairs(folder:GetChildren()) do
-        local name = part.Name
+local function care(player, action)
+    local data = playerData[player]
+    if not data then return end
 
-        if name:match("^Coin") then
-            coinDebounce[part] = {}
-            part.Touched:Connect(function(hit)
-                local player = Players:GetPlayerFromCharacter(hit.Parent)
-                if not player then return end
-                if coinDebounce[part][player] then return end
+    local stat = data.stats
+    local message = ""
 
-                coinDebounce[part][player] = true
-                addCoins(player, 1)
-                part.Transparency = 1
-                part.CanTouch = false
-
-                task.delay(Config.CoinRespawn, function()
-                    if part.Parent then
-                        part.Transparency = 0
-                        part.CanTouch = true
-                    end
-                    coinDebounce[part][player] = nil
-                end)
-            end)
-
-        elseif name:match("^Checkpoint") then
-            local markerDebounce = {}
-            local cx, cy, cz = part.Position.X, part.Position.Y, part.Position.Z
-            part.Touched:Connect(function(hit)
-                local player = Players:GetPlayerFromCharacter(hit.Parent)
-                if not player or markerDebounce[player] then return end
-                markerDebounce[player] = true
-                checkpoints[player] = CFrame.new(cx, cy + 4, cz)
-                notify(player, name .. "!")
-                task.delay(2, function() markerDebounce[player] = nil end)
-            end)
-
-        elseif name == "Finish" then
-            local finishDebounce = {}
-            part.Touched:Connect(function(hit)
-                local player = Players:GetPlayerFromCharacter(hit.Parent)
-                if not player or finishDebounce[player] then return end
-                finishDebounce[player] = true
-
-                local timeLeft = math.max(0, (roundEnds[player] or 0) - os.clock())
-                local bonus = math.floor(timeLeft) * Config.FinishBonusPerSecond
-                addCoins(player, bonus)
-
-                local leaderstats = player:FindFirstChild("leaderstats")
-                local best = leaderstats and leaderstats:FindFirstChild("Terbaik")
-                if best then
-                    best.Value = math.max(best.Value, bonus)
-                end
-
-                notify(player, "Selesai! +" .. bonus .. " koin")
-                startRound(player)
-                task.delay(2, function() finishDebounce[player] = nil end)
-            end)
+    if action == "feed" then
+        local leaderstats = player:FindFirstChild("leaderstats")
+        local coins = leaderstats and leaderstats:FindFirstChild("Koin")
+        if not coins or coins.Value < 5 then
+            notify(player, "Butuh 5 koin untuk beli makanan")
+            return
         end
-    end
-end
-
--- Pakai peta statis dari Rojo kalau ada; kalau nggak ada, buat cadangan saat runtime.
-local function buildMap()
-    local folder = workspace:FindFirstChild("GameMap")
-
-    if not folder then
-        folder = Instance.new("Folder")
-        folder.Name = "GameMap"
-        folder.Parent = workspace
-
-        for i = 1, Config.PlatformCount do
-            local x = math.sin(i * 0.85) * Config.PathAmplitude
-            local y = Config.BaseY + (i - 1) * Config.RisePerPlatform
-            local z = Config.StartZ - (i - 1) * Config.PlatformStep
-
-            local platform = Instance.new("Part")
-            platform.Name = "Platform" .. i
-            platform.Size = Vector3.new(14, 1, 14)
-            platform.Position = Vector3.new(x, y, z)
-            platform.Anchored = true
-            platform.Color = Config.PlatformColors[(i - 1) % #Config.PlatformColors + 1]
-            platform.Parent = folder
-
-            if i == 4 or i == 8 then
-                local marker = Instance.new("Part")
-                marker.Name = "Checkpoint" .. i
-                marker.Size = Vector3.new(4, 0.4, 4)
-                marker.Position = Vector3.new(x, y + 0.7, z)
-                marker.Anchored = true
-                marker.Color = Color3.fromRGB(120, 255, 180)
-                marker.Material = Enum.Material.Neon
-                marker.Parent = folder
-            end
-
-            if i == Config.PlatformCount then
-                local finish = Instance.new("Part")
-                finish.Name = "Finish"
-                finish.Size = Vector3.new(12, 0.5, 4)
-                finish.Position = Vector3.new(x, y + 0.8, z)
-                finish.Anchored = true
-                finish.Color = Color3.fromRGB(255, 220, 80)
-                finish.Material = Enum.Material.Neon
-                finish.Parent = folder
-            end
-
-            for c = 1, 3 do
-                local coin = Instance.new("Part")
-                coin.Name = "Coin" .. i .. "_" .. c
-                coin.Size = Vector3.new(1.2, 1.2, 1.2)
-                coin.Position = Vector3.new(x + (c - 2) * 3.5, y + 3, z)
-                coin.Color = Color3.fromRGB(255, 215, 60)
-                coin.Material = Enum.Material.Neon
-                coin.Anchored = true
-                coin.Parent = folder
-            end
-        end
+        coins.Value -= 5
+        stat.hunger = math.clamp(stat.hunger + Config.CareGain, 0, 100)
+        stat.growth = math.clamp(stat.growth + Config.GrowthPerCare, 0, 100)
+        message = "Diberi makan! 🌾"
+    elseif action == "clean" then
+        stat.cleanliness = math.clamp(stat.cleanliness + Config.CareGain, 0, 100)
+        stat.growth = math.clamp(stat.growth + Config.GrowthPerCare, 0, 100)
+        message = "Dibersihkan! 🧼"
+    elseif action == "play" then
+        stat.happiness = math.clamp(stat.happiness + Config.CareGain, 0, 100)
+        stat.growth = math.clamp(stat.growth + Config.GrowthPerCare, 0, 100)
+        message = "Diajak main! 🎾"
     end
 
-    wireMap(folder)
-    return folder
+    if message == "" then return end
+
+    addCoins(player, Config.CoinPerCare)
+    SaveManager.save(player)
+    syncStat(player)
+    notify(player, message .. " +" .. Config.CoinPerCare .. " koin")
 end
+
+local function evolve(player)
+    local data = playerData[player]
+    if not data then return end
+
+    if data.stats.growth < 100 then
+        notify(player, "Growth belum 100% — rawat hewanmu dulu")
+        return
+    end
+
+    local nextIndex = data.petIndex + 1
+    local nextPet = Config.Pets[nextIndex]
+    if not nextPet then
+        notify(player, "Sudah pakai hewan tier tertinggi!")
+        return
+    end
+
+    local leaderstats = player:FindFirstChild("leaderstats")
+    local statName = nextPet.Currency == "tokens" and "Token" or "Koin"
+    local stat = leaderstats and leaderstats:FindFirstChild(statName)
+    if not stat then return end
+
+    if stat.Value < nextPet.Cost then
+        notify(player, (nextPet.Currency == "tokens" and "Token" or "Koin") .. " belum cukup untuk " .. nextPet.Name)
+        return
+    end
+
+    stat.Value -= nextPet.Cost
+    data.petIndex = nextIndex
+    data.stats.growth = 0
+    data.stats.hunger = 60
+    data.stats.happiness = 60
+    data.stats.cleanliness = 60
+
+    SaveManager.save(player)
+    syncStat(player)
+    notify(player, "Evolusi! Sekarang " .. nextPet.Name .. " [" .. nextPet.Tier .. "]")
+end
+
+ranchEvent.OnServerEvent:Connect(function(player, action)
+    if action == "feed" or action == "clean" or action == "play" then
+        care(player, action)
+    elseif action == "evolve" then
+        evolve(player)
+    end
+end)
 
 local function onPlayerAdded(player)
+    local data = SaveManager.load(player)
+    playerData[player] = data
+
     local leaderstats = Instance.new("Folder")
     leaderstats.Name = "leaderstats"
     leaderstats.Parent = player
 
     local coins = Instance.new("IntValue")
     coins.Name = "Koin"
+    coins.Value = 0
     coins.Parent = leaderstats
 
     local best = Instance.new("IntValue")
     best.Name = "Terbaik"
     best.Parent = leaderstats
 
+    local token = Instance.new("IntValue")
+    token.Name = "Token"
+    token.Value = data.tokens
+    token.Parent = leaderstats
+
     local petName = Instance.new("StringValue")
     petName.Name = "PetName"
-    petName.Value = Config.Pets[1].Name
     petName.Parent = leaderstats
 
-    playerPet[player] = 1
-
-    player.CharacterAdded:Connect(function()
-        task.wait(0.2)
-        applyPet(player)
-        if not roundEnds[player] then
-            startRound(player)
-        else
-            teleport(player, checkpoints[player] or Config.StartCFrame)
-        end
-    end)
-
-    if player.Character then
-        task.wait(0.2)
-        applyPet(player)
-        startRound(player)
-    end
+    syncStat(player)
 end
 
-petEvent.OnServerEvent:Connect(function(player, petIndex)
-    local pet = Config.Pets[petIndex]
-    if not pet then return end
-
-    local leaderstats = player:FindFirstChild("leaderstats")
-    if not leaderstats then return end
-
-    local currency = pet.Currency or "coins"
-    local statName = currency == "tokens" and "Token" or "Koin"
-    local stat = leaderstats:FindFirstChild(statName)
-    if not stat then return end
-
-    if stat.Value < pet.Cost then
-        notify(player, (currency == "tokens" and "Token" or "Koin") .. " belum cukup untuk " .. pet.Name)
-        return
-    end
-
-    stat.Value -= pet.Cost
-    playerPet[player] = petIndex
-    applyPet(player)
-    notify(player, "Sekarang pakai " .. pet.Name .. "!")
-end)
-
 RunService.Heartbeat:Connect(function()
-    local now = os.clock()
-
     for _, player in ipairs(Players:GetPlayers()) do
-        local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-
-        if root and root.Position.Y < Config.FallY then
-            teleport(player, checkpoints[player] or Config.StartCFrame)
-            notify(player, "Jatuh! Kembali ke checkpoint")
-        end
-
-        local endTime = roundEnds[player]
-        if endTime then
-            local remaining = math.max(0, math.ceil(endTime - now))
-            local leaderstats = player:FindFirstChild("leaderstats")
-            local coins = leaderstats and leaderstats:FindFirstChild("Koin")
-
+        local data = playerData[player]
+        local leaderstats = player:FindFirstChild("leaderstats")
+        if data and leaderstats then
             hudEvent:FireClient(player, {
-                coins = coins and coins.Value or 0,
-                time = remaining,
+                coins = (leaderstats:FindFirstChild("Koin") or {}).Value,
+                pet = currentPet(player).Name,
+                tier = currentPet(player).Tier,
+                hunger = math.floor(data.stats.hunger),
+                happiness = math.floor(data.stats.happiness),
+                cleanliness = math.floor(data.stats.cleanliness),
+                growth = math.floor(data.stats.growth),
+                nextPet = Config.Pets[data.petIndex + 1] and Config.Pets[data.petIndex + 1].Name or "MAX",
             })
-
-            if now >= endTime then
-                startRound(player)
-                notify(player, "Waktu habis! Putaran baru")
-            end
         end
     end
 end)
 
 function GameManager.start()
-    buildMap()
-
     Players.PlayerAdded:Connect(onPlayerAdded)
     for _, player in ipairs(Players:GetPlayers()) do
         onPlayerAdded(player)
