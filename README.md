@@ -1,28 +1,38 @@
-# RobloxGame
+# Petualangan Paws 🐾
 
-Proyek game Roblox menggunakan [Rojo](https://rojo.space) + Luau.
+Game obby pendek bertema hewan lucu untuk Roblox. Dibangun dengan Rojo + Luau.
+
+## Cara main
+- Lompat antar 12 pulau apung menuju garis **Finish**.
+- Kumpulkan koin kuning di setiap pulau (koin muncul lagi setelah beberapa detik).
+- **Checkpoint** di pulau 4 dan 8 — kalau jatuh, kamu kembali ke checkpoint terakhir.
+- Sampai di finish dalam 45 detik → dapat bonus koin sesuai sisa waktu.
+- Pakai koin untuk membuka hewan: Kucing (gratis) → Anjing (50) → Rubah (150) → Naga (300).
+- Leaderboard: **Koin** dan **Terbaik** (bonus terbesar sekali finish).
 
 ## Struktur
 
 ```
 RobloxGame/
-├── default.project.json   # Konfigurasi Rojo (mapping folder -> Roblox)
-├── src/
-│   ├── server/            # -> ServerScriptService.Server
-│   ├── client/            # -> StarterPlayer.StarterPlayerScripts.Client
-│   └── shared/            # -> ReplicatedStorage.Shared
-└── assets/                # Tempat aset (model, audio, gambar, dll.)
+├── default.project.json        # Mapping Rojo -> Roblox Studio
+├── assets/                     # Aset tambahan (.rbxmx, gambar, audio)
+└── src/
+    ├── server/
+    │   ├── init.server.luau    # Entry point server
+    │   └── GameManager.luau    # Peta, koin, checkpoint, finish, leaderstats, hewan
+    ├── client/
+    │   ├── init.client.luau    # Entry point client
+    │   └── UI.luau             # HUD koin/waktu + tombol hewan
+    └── shared/
+        └── Config.luau         # Semua angka & warna Permainan
 ```
 
-## Cara pakai
-
-1. Install Rojo (CLI atau plugin Studio): https://rojo.space/docs/installation
-2. Jalankan `rojo serve` di folder proyek ini.
-3. Di Roblox Studio, buka tempat/game kamu, lalu connect ke Rojo dari plugin.
-4. Edit file `.luau` di `src/`, perubahan akan langsung sync ke Studio.
+## Cara jalankan
+1. Jalankan `rojo serve` di folder ini (server sudah aktif di `localhost:34872`).
+2. Di Roblox Studio, buka place dan klik **Rojo → Connect**.
+3. Klik **Play** untuk tes. Peta dibuat otomatis oleh server saat game jalan.
 
 ## Catatan
-
-- File berakhiran `.server.luau` hanya jalan di server.
-- File berakhiran `.client.luau` hanya jalan di client.
-- Letakkan modul bersama di `src/shared/` lalu `require` dari server/client.
+- File `.server.luau` hanya jalan di server, `.client.luau` hanya di client, `.luau` biasa adalah ModuleScript.
+- Place `.rbxl` sengaja tidak di-commit; yang disimpan di Git adalah source code + konfigurasi Rojo.
+- Supaya ramah anak: tidak ada pembelian nyata / gacha; hewan di-unlock murni dengan koin dari main.

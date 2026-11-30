@@ -1,2 +1,3 @@
 -- Client entry point (runs in StarterPlayerScripts)
-print("[Client] RobloxGame started")
+local UI = require(script.Parent.UI)
+UI.start()
