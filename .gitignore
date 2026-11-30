@@ -1,0 +1,6 @@
+# File place Roblox hasil build (binary, jangan di-commit)
+*.rbxl
+*.rbxlx
+
+# File cache/sampah
+*.tmp
